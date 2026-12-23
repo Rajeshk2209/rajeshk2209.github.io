@@ -1,0 +1,138 @@
+// Project data for the work grid and case viewer.
+// blocks: {t:'text', h, p} | {t:'video', src, poster, label, ratio} | {t:'img', src, label} | {t:'pair', label, items:[{src,poster}]}
+const V = (n, label, ratio) => ({ t: 'video', src: `media/${n}.mp4`, poster: `media/${n}.jpg`, label, ratio });
+const I = (n, label) => ({ t: 'img', src: `media/slide-${n}.jpg`, label });
+window.PROJECTS = [
+  {
+    id: 'proficorn', n: 1, title: 'Proficorn 2026', italic: 'campaign & live', cat: 'Campaign',
+    client: 'Quantum Leap', year: '2025–26', role: 'Shoot support, edit, motion templates, captions, sound',
+    cover: 'media/cover-proficorn.jpg', preview: 'media/pc-main-loop.mp4',
+    summary: 'Campaign films before the event and same-day edits on the day for Proficorn 2026, a founder-community event by Quantum Leap.',
+    blocks: [
+      V('pc-main', 'Main campaign film · 0:50'),
+      { t: 'text', h: 'The campaign', p: 'One campaign voice across the films released before the event: networking, sales, speakers and partner chapters.' },
+      V('pc-rtkh', 'Campaign film · RT & KH · 0:50'),
+      V('pc-network', 'Campaign film · Networking · 1:00'),
+      V('pc-sales', 'Campaign film · Sales · 0:57'),
+      V('pc-camp2', 'Campaign film · 0:54'),
+      V('pc-community', 'Community · speakers mashup · 0:50'),
+      V('pc-bni', 'Campaign film · BNI · 1:37'),
+      I('proficorn-stage', 'On stage'),
+      { t: 'text', h: 'Same-day edits', p: 'Speaker spots and highlight edits shot and cut on the day, while the event was still running.' },
+      { t: 'pair', label: 'MBA 1–5 · MBA 6–10 · same-day edits', items: [{ src: 'media/pc-mba1.mp4', poster: 'media/pc-mba1.jpg' }, { src: 'media/pc-mba2.mp4', poster: 'media/pc-mba2.jpg' }] },
+      V('pc-ashlesh', 'Speaker spot · Ashlesh · 0:27', '9:16'),
+      I('proficorn-process', 'Process')
+    ]
+  },
+  {
+    id: 'contract-bazaar', n: 2, title: 'Contract Bazaar', italic: 'business story Reels', cat: 'Reels',
+    client: 'Contract Bazaar · via Quantum Leap', year: '2025', role: 'Edit, captions, B-roll, motion graphics, outros',
+    cover: 'media/cover-cb.jpg', preview: 'media/cb-netflix-loop.mp4',
+    summary: 'A running Instagram Reels series for Contract Bazaar: a lawyer explains the contract and legal stories behind big brands. I cut each piece-to-camera episode with captions, B-roll, news cutaways, lower thirds and branded outros.',
+    blocks: [
+      V('cb-netflix', 'Netflix · 1:03', '9:16'),
+      { t: 'pair', label: 'Pepsi · PepsiCo', items: [{ src: 'media/cb-pepsi.mp4', poster: 'media/cb-pepsi.jpg' }, { src: 'media/cb-pepsicos.mp4', poster: 'media/cb-pepsicos.jpg' }] },
+      { t: 'pair', label: 'Mahindra BE 6E · Maaza', items: [{ src: 'media/cb-mahindrabe6e.mp4', poster: 'media/cb-mahindrabe6e.jpg' }, { src: 'media/cb-maaza.mp4', poster: 'media/cb-maaza.jpg' }] },
+      { t: 'pair', label: 'Google · Instagram', items: [{ src: 'media/cb-google.mp4', poster: 'media/cb-google.jpg' }, { src: 'media/cb-instagram1.mp4', poster: 'media/cb-instagram1.jpg' }] }
+    ]
+  },
+  {
+    id: 'motion', n: 3, title: 'Motion Promos', italic: 'prompted in After Effects', cat: 'Motion',
+    client: 'Quantum Leap · concept work', year: '2025', role: 'AI-prompted motion design in After Effects',
+    cover: 'media/cover-motion.jpg', preview: 'media/mo-nova-loop.mp4',
+    summary: 'SaaS-style product promos built from prompts in After Effects: glass UI, kinetic type and colour-driven motion. Nova is a concept product, and its figures are illustrative.',
+    blocks: [
+      V('mo-nova', 'Nova · premium cut · 0:22'),
+      V('mo-gravity', 'Built to move · 0:20'),
+      V('mo-promo', 'Meet Nova · 0:22'),
+      V('mo-clean', 'Work, simplified · 0:24')
+    ]
+  },
+  {
+    id: 'stall-screens', n: 4, title: 'Stall Screens', italic: 'loops for product launch stalls', cat: 'Motion',
+    client: 'Quantum Leap · Proficorn stalls', year: '2025–26', role: 'Motion graphics, product UI animation',
+    cover: 'media/cover-stall.jpg', preview: 'media/mo-growth-loop.mp4',
+    summary: 'Looping motion graphics for product launch stalls. They play on the stall TVs and explain the product on their own, with no sound, to people walking past.',
+    blocks: [
+      V('mo-growth', 'Growth OS · stall screen loop · 0:47'),
+      V('cb-getpaid', 'Get Paid · product UI loop · 1:17')
+    ]
+  },
+  {
+    id: 'ai-ads', n: 5, title: 'AI Ads', italic: 'metaphor, prompted', cat: 'AI',
+    client: 'Quantum Leap', year: '2025', role: 'Concept, AI visuals, edit, pipeline build',
+    cover: 'media/cover-ai.jpg', preview: 'media/ai-baw-loop.mp4',
+    summary: 'Two brand ads for Quantum Leap workshops: a metaphor-driven ad built from AI-generated visuals and live event footage, and a 4K brand spot.',
+    blocks: [
+      V('ai-baw', 'Business Accelerator · AI ad · 0:43', '9:16'),
+      I('ai-03-baw-frames', 'Frames'),
+      V('ai-bsw', 'Business Success Workshop · 4K spot · 0:20'),
+    ]
+  },
+  {
+    id: 'fmb', n: 6, title: 'Fix My Business', italic: 'long-form, cut for retention', cat: 'YouTube',
+    client: 'Quantum Leap', year: '2025', role: 'Long-form edit, precaps, graphics, mix',
+    cover: 'media/cover-fmb.jpg', preview: 'media/fmb-brijesh-loop.mp4',
+    summary: 'Long-form edits and cold-open precaps for Fix My Business, Quantum Leap’s YouTube business show. Episodes include Kava Athleisure, CandidMen and Brijesh.',
+    blocks: [
+      V('fmb-brijesh', 'Brijesh · episode precap · 1:20'),
+      I('fmb-03-beats', 'Precap beats'),
+      I('fmb-04-candidmen', 'CandidMen · full episode')
+    ]
+  },
+  {
+    id: 'vedantu', n: 7, title: 'Vedantu', italic: 'learning, made watchable', cat: 'EdTech',
+    client: 'Vedantu · VSK department', year: '2024', role: 'Edit, motion graphics, ad creatives',
+    cover: 'media/cover-vedantu.jpg', preview: 'media/ved-showreel-loop.mp4',
+    summary: 'Eight months on contract with Vedantu: Summer Camp campaign films, animated learning videos for YouTube, live-session Reels, and static and animated ad creatives, all on a high-volume schedule.',
+    blocks: [
+      { t: 'tabs', tabs: [
+        { name: 'Motion', count: 7, blocks: [
+          V('ved-showreel', 'Summer Camp · motion showreel · 0:47'),
+          V('ved-numbers', 'Numbers · animated learning video · YouTube · 5:04'),
+          V('ved-emotions', 'Emotions · animated learning video · YouTube · 4:12'),
+          { t: 'pair', label: 'Vertical motion · pizza maths · Weekend Workshop · Summer Camp', items: [{ src: 'media/ved-pizza.mp4', poster: 'media/ved-pizza.jpg' }, { src: 'media/ved-weekend.mp4', poster: 'media/ved-weekend.jpg' }, { src: 'media/ved-vel-vert.mp4', poster: 'media/ved-vel-vert.jpg' }] },
+          V('ved-superstar', 'English Superstar · ad · 0:10')
+        ] },
+        { name: 'Videos', count: 4, blocks: [
+          V('ved-vel', 'The Great Indian Summer Camp · promo · 1:46'),
+          V('ved-world', 'Summer Camp · around the world · 1:36'),
+          V('ved-space', 'Space Exploration · YouTube · 1:28'),
+          V('ved-sessions', 'Summer Camp · inside the sessions · 1:29')
+        ] },
+        { name: 'Reels', count: 3, blocks: [
+          { t: 'pair', label: 'Live-session Reels · Pulkit · Collab Live 1 · Collab Live 2', items: [{ src: 'media/ved-pulkit.mp4', poster: 'media/ved-pulkit.jpg' }, { src: 'media/ved-collab1.mp4', poster: 'media/ved-collab1.jpg' }, { src: 'media/ved-collab2.mp4', poster: 'media/ved-collab2.jpg' }] }
+        ] },
+        { name: 'Creatives', count: 11, blocks: [
+          V('ved-spelling', 'No More Spelling Mistakes · animated ad · 1200×1200'),
+          { t: 'gallery', label: 'Ad statics · one idea, every format', items: [
+            { src: 'media/vc-new-test-set-4_1920x1080.jpg', label: 'New Test · 16:9', r: 'wide' },
+            { src: 'media/vc-new-test-set-4_1080x1080.jpg', label: 'New Test · 1:1' },
+            { src: 'media/vc-new-test-set-4_1080x1920.jpg', label: 'New Test · 9:16' },
+            { src: 'media/vc-new-test-set-7_1080x1080.jpg', label: 'New Test 7 · 1:1' },
+            { src: 'media/vc-new-test-set-7_1080x1920.jpg', label: 'New Test 7 · 9:16' },
+            { src: 'media/vc-coding-set-5_1080x1080.jpg', label: 'Coding · 1:1' },
+            { src: 'media/vc-coding-set-5_1080x1920.jpg', label: 'Coding · 9:16' },
+            { src: 'media/vc-ess-set-1_1080x1080.jpg', label: 'English Superstar · 1:1' }
+          ] },
+          { t: 'gallery', label: 'Brochures', items: [
+            { src: 'media/vb-super-maths-grade-2.jpg', label: 'Super Maths · Grade 2' },
+            { src: 'media/vb-early-achievers-grade-5-6-.jpg', label: 'Early Achievers · Grades 5 & 6' }
+          ] }
+        ] }
+      ] }
+    ]
+  },
+  {
+    id: 'freelance', n: 8, title: 'Early Cuts', italic: '2022–23, freelance', cat: 'Freelance',
+    client: 'Independent', year: '2022–23', role: 'Shoot, edit, grade, sound',
+    cover: 'media/cover-freelance.jpg', preview: 'media/fr-ramen-loop.mp4',
+    summary: 'Independent projects from concept to delivery: a food film, a riding-gear brand promo and a travel edit.',
+    blocks: [
+      V('fr-ramen', 'Ramen · food film · 0:30', '9:16'),
+      I('freelance-05-food', 'Food'),
+      V('fr-dsg', 'DSG riding gear · promo · 0:16', '9:16'),
+      V('fr-castle', 'Neon Castle · travel edit', '9:16')
+    ]
+  }
+];
