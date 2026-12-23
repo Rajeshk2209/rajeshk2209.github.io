@@ -276,3 +276,4 @@ body:has(dialog[open]) .c-dot,body:has(dialog[open]) .c-ring,body:has(dialog[ope
 .kread{text-transform:none;letter-spacing:0}
 .kread b,.kread em{text-transform:none}
 .kread em{text-transform:uppercase}
+@media (min-width:1000px){.steps{grid-template-columns:repeat(3,1fr)}}
