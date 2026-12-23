@@ -113,7 +113,7 @@
     if (mq) { mqX -= .6 + Math.abs(vel) * .35; const w = mq.scrollWidth / 2; if (-mqX > w) mqX += w; mq.style.transform = `translateX(${mqX}px) skewX(${Math.max(-12, Math.min(12, -vel * .4))}deg)`; }
 
     // section headings drift with scroll
-    $$('.sec h2').forEach(h => { const r = h.getBoundingClientRect(); const k = (r.top - innerHeight / 2) / innerHeight; h.style.transform = `translateX(${k * -40}px)`; });
+    if (innerWidth > 760) $$('.sec h2').forEach(h => { const r = h.getBoundingClientRect(); const k = (r.top - innerHeight / 2) / innerHeight; h.style.transform = `translateX(${k * -40}px)`; }); else $$('.sec h2').forEach(h => { h.style.transform = ''; });
 
     requestAnimationFrame(frame);
   }
