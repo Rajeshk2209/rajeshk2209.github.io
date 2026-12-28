@@ -60,8 +60,8 @@ const P = window.PROJECTS || [], grid = $('#grid'), filters = $('#filters');
 const cats = ['All', ...new Set(P.map(p => p.cat))];
 filters.innerHTML = cats.map((c, i) => `<button role="tab" aria-selected="${i === 0}" data-c="${c}">${c}</button>`).join('');
 grid.innerHTML = P.map(p => `
-  <article class="card reveal" tabindex="0" data-id="${p.id}" data-c="${p.cat}" aria-label="${p.title}: open case study">
-    ${p.cover ? `<img src="${p.cover}" alt="" loading="lazy">` : `<div class="ph-t x">${p.title}<span class="it">${p.italic}</span></div>`}
+  <article class="card reveal${p.wide ? ' wide' : ''}" tabindex="0" data-id="${p.id}" data-c="${p.cat}" aria-label="${p.title}: open case study">
+    ${p.cover ? `<picture>${p.wide ? `<source media="(min-width:1290px)" srcset="${p.wide}">` : ''}<img src="${p.cover}" alt="" loading="lazy"></picture>` : `<div class="ph-t x">${p.title}<span class="it">${p.italic}</span></div>`}
     ${p.preview ? `<video src="${p.preview}" muted loop playsinline preload="none"></video>` : ''}
     <div class="ov"><div><span class="mono">${String(p.n).padStart(2, '0')} · ${p.cat} · ${p.year}</span><b>${p.title}</b></div><span class="go" aria-hidden="true">↗</span></div>
   </article>`).join('');
@@ -84,6 +84,7 @@ function block(b) {
   if (b.t === 'text') return `<div class="blk"><h4>${b.h}</h4><p>${b.p}</p></div>`;
   if (b.t === 'video') return `<div class="blk ${b.ratio === '9:16' ? 'vert' : ''}">${b.label ? `<p class="lab mono">${b.label}</p>` : ''}<video src="${b.src}" ${b.poster ? `poster="${b.poster}"` : ''} controls playsinline preload="none"></video></div>`;
   if (b.t === 'img') return `<div class="blk"><img src="${b.src}" alt="${b.label || ''}" loading="lazy"></div>`;
+  if (b.t === 'duo') return `<div class="blk"><div class="pair">${b.items.map(i => `<img src="${i.src}" alt="${i.label || ''}" loading="lazy">`).join('')}</div></div>`;
   if (b.t === 'gallery') return `<div class="blk">${b.label ? `<p class="lab mono">${b.label}</p>` : ''}<div class="gal">${b.items.map(i => `<figure class="${i.r || ''}"><img src="${i.src}" alt="${i.label || ''}" loading="lazy"><figcaption class="mono">${i.label || ''}</figcaption></figure>`).join('')}</div></div>`;
   if (b.t === 'tabs') return `<div class="tabs"><div class="tab-bar" role="tablist">${b.tabs.map((t, i) => `<button class="tab mono ${i ? '' : 'on'}" role="tab" data-i="${i}">${t.name}<span>${t.count || ''}</span></button>`).join('')}</div>${b.tabs.map((t, i) => `<div class="tab-pane ${i ? '' : 'on'}" data-i="${i}">${t.blocks.map(block).join('')}</div>`).join('')}</div>`;
   if (b.t === 'pair') return `<div class="blk">${b.label ? `<p class="lab mono">${b.label}</p>` : ''}<div class="pair">${b.items.map(i => `<video src="${i.src}" poster="${i.poster || ''}" controls playsinline preload="none"></video>`).join('')}</div></div>`;

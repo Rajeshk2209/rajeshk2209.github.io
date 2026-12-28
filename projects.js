@@ -2,6 +2,8 @@
 // blocks: {t:'text', h, p} | {t:'video', src, poster, label, ratio} | {t:'img', src, label} | {t:'pair', label, items:[{src,poster}]}
 const V = (n, label, ratio) => ({ t: 'video', src: `media/${n}.mp4`, poster: `media/${n}.jpg`, label, ratio });
 const I = (n, label) => ({ t: 'img', src: `media/slide-${n}.jpg`, label });
+const B = (n, label) => ({ t: 'img', src: `media/btg-${n}.jpg`, label });
+const D = (...x) => ({ t: 'duo', items: x.map(([n, label]) => ({ src: `media/btg-${n}.jpg`, label })) });
 window.PROJECTS = [
   {
     id: 'proficorn', n: 1, title: 'Proficorn 2026', italic: 'campaign & live', cat: 'Campaign',
@@ -133,6 +135,32 @@ window.PROJECTS = [
       I('freelance-05-food', 'Food'),
       V('fr-dsg', 'DSG riding gear · promo · 0:16', '9:16'),
       V('fr-castle', 'Neon Castle · travel edit', '9:16')
+    ]
+  },
+  {
+    id: 'blame-the-goat', n: 9, title: 'Blame the Goat', italic: 'coffee with an alibi', cat: 'Branding',
+    client: 'Concept brand · self-initiated', year: '2026', role: 'Brand concept, art direction, AI-assisted design and 3D',
+    cover: 'media/cover-goat.jpg', wide: 'media/cover-goat-wide.jpg', preview: 'media/btg-loop.mp4',
+    summary: 'A concept brand for a coffee bar, built around one idea: a goat discovered coffee, so the goat takes the blame. The name, logo, patterns, menu and packaging all come from that one line. Everything here is a concept; the store, menu and prices are illustrative.',
+    blocks: [
+      B('01', 'Blame the Goat brand name and logo'),
+      { t: 'text', h: 'The name', p: 'An old Ethiopian legend says a goat ate some bright red cherries and danced all night, and that was the first coffee. A scapegoat takes the blame for everyone else. Put together, they give the brand its joke and its voice: late again? Blame the goat.' },
+      D(['02', 'The legend'], ['03', 'The reason for the name']),
+      { t: 'text', h: 'The look', p: 'The logo is a goat with a face split like a coffee bean. Flat, matte colour, one loud red, and four goat patterns that give each bag of beans its own character.' },
+      D(['04', 'Logo'], ['05', 'Colour']),
+      D(['06', 'Type'], ['08', 'Text placement']),
+      B('07', 'Four brand patterns'),
+      { t: 'text', h: 'In your hands', p: 'One big goat on one side and one quiet list on the other. The menu, bags, cups and merch all follow that rule, so every piece is easy to spot from across the street.' },
+      B('10', 'Menu on the coffee table, seen from above'),
+      D(['09', 'Menu card design'], ['11', 'Parcel bags']),
+      B('14', 'Coffee cups on a stone table'),
+      B('15', 'Bean bags: Billy, Nanny, Headbutt and Scapegoat'),
+      D(['12', 'T-shirts'], ['13', 'Tote bags']),
+      { t: 'text', h: 'On the street and in the store', p: 'The billboard, the shopfront and the café interior were built and lit in Blender to test the brand at full size.' },
+      B('17', 'Shopfront'),
+      B('19', 'Inside the store'),
+      D(['16', 'Billboard'], ['18', 'Menu board design']),
+      B('20', 'Guilty. Closing page')
     ]
   }
 ];

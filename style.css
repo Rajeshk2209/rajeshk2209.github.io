@@ -277,3 +277,6 @@ body:has(dialog[open]) .c-dot,body:has(dialog[open]) .c-ring,body:has(dialog[ope
 .kread b,.kread em{text-transform:none}
 .kread em{text-transform:uppercase}
 @media (min-width:1000px){.steps{grid-template-columns:repeat(3,1fr)}}
+
+/* one full-width card closes the grid when the project count is odd */
+@media (min-width:1290px){.card.wide{grid-column:1/-1;aspect-ratio:2850/1050}}
