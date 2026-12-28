@@ -280,3 +280,5 @@ body:has(dialog[open]) .c-dot,body:has(dialog[open]) .c-ring,body:has(dialog[ope
 
 /* one full-width card closes the grid when the project count is odd */
 @media (min-width:1290px){.card.wide{grid-column:1/-1;aspect-ratio:2850/1050}}
+
+.blk p a{color:inherit;text-decoration:underline;text-underline-offset:3px}

@@ -3,6 +3,8 @@
 const V = (n, label, ratio) => ({ t: 'video', src: `media/${n}.mp4`, poster: `media/${n}.jpg`, label, ratio });
 const I = (n, label) => ({ t: 'img', src: `media/slide-${n}.jpg`, label });
 const B = (n, label) => ({ t: 'img', src: `media/btg-${n}.jpg`, label });
+const U = (n, label) => ({ t: 'img', src: `media/ua-${n}.jpg`, label });
+const UD = (...x) => ({ t: 'duo', items: x.map(([n, label]) => ({ src: `media/ua-${n}.jpg`, label })) });
 const D = (...x) => ({ t: 'duo', items: x.map(([n, label]) => ({ src: `media/btg-${n}.jpg`, label })) });
 window.PROJECTS = [
   {
@@ -140,7 +142,7 @@ window.PROJECTS = [
   {
     id: 'blame-the-goat', n: 9, title: 'Blame the Goat', italic: 'coffee with an alibi', cat: 'Branding',
     client: 'Concept brand · self-initiated', year: '2026', role: 'Brand concept, art direction, AI-assisted design and 3D',
-    cover: 'media/cover-goat.jpg', wide: 'media/cover-goat-wide.jpg', preview: 'media/btg-loop.mp4',
+    cover: 'media/cover-goat.jpg', preview: 'media/btg-loop.mp4',
     summary: 'A concept brand for a coffee bar, built around one idea: a goat discovered coffee, so the goat takes the blame. The name, logo, patterns, menu and packaging all come from that one line. Everything here is a concept; the store, menu and prices are illustrative.',
     blocks: [
       B('01', 'Blame the Goat brand name and logo'),
@@ -161,6 +163,34 @@ window.PROJECTS = [
       B('19', 'Inside the store'),
       D(['16', 'Billboard'], ['18', 'Menu board design']),
       B('20', 'Guilty. Closing page')
+    ]
+  },
+  {
+    id: 'under-pressure', n: 10, title: 'Under Pressure', italic: 'Under Armour concept', cat: 'Branding',
+    client: 'Unofficial concept · self-initiated', year: '2026', role: 'Concept, art direction, motion, AI-assisted design and 3D',
+    cover: 'media/cover-ua.jpg', preview: 'media/ua-loop.mp4',
+    summary: 'A concept campaign for Under Armour built on one idea: a grid of dots that grows wherever the body pushes. This is an unofficial, self-initiated project. It was not made for or approved by Under Armour, and the Under Armour name and logo belong to Under Armour, Inc.',
+    blocks: [
+      V('ua-film', 'Opening film · 0:08'),
+      U('01', 'Every push leaves a mark'),
+      { t: 'text', h: 'The idea', p: 'Step on a court with a wet foot and it leaves a print. The heel and the ball of the foot press hardest, so they leave the biggest mark. That print became a dot grid, and the dot grid became the whole campaign.' },
+      U('02', 'A footprint drawn in dots'),
+      U('03', 'The dot rule: rest, push, full pressure'),
+      U('04', 'The logo built from dots on a wall'),
+      { t: 'text', h: 'Colour and type', p: 'Red, black, white and a cool grey. Headlines are squeezed or stretched until every line fills the same width, like type under a weight.' },
+      U('05', 'Colour'),
+      U('06', 'Type'),
+      { t: 'text', h: 'On the product', p: 'The dots grow towards the hem of the T-shirt and across the lid of the shoe box. Both were modelled, draped and lit in Blender.' },
+      U('07', 'Dotted T-shirt'),
+      U('08', 'T-shirt details'),
+      U('09', 'Shoe box'),
+      { t: 'text', h: 'Out in the city', p: 'Posters, phone stories, a street billboard, a two-sided corner screen in New York with the box pushing out of its frame, and a store display.' },
+      UD(['10', 'Street posters'], ['11', 'Phone stories']),
+      U('13', 'New York corner screen'),
+      UD(['12', 'Street billboard'], ['14', 'Store display']),
+      U('15', 'Four moves from the film'),
+      U('16', 'Push back. Closing page'),
+      { t: 'text', h: 'Credit', p: 'New York street photo: <a href="https://commons.wikimedia.org/wiki/File:GIANTS_CHAMPIONS_!_(6898311066).jpg" target="_blank" rel="noopener">Giants Champions!</a> by Eric Salard, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, edited. The edited New York picture is shared under the same licence.' }
     ]
   }
 ];
