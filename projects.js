@@ -141,7 +141,7 @@ window.PROJECTS = [
   },
   {
     id: 'blame-the-goat', n: 9, title: 'Blame the Goat', italic: 'coffee with an alibi', cat: 'Branding',
-    client: 'Concept brand · self-initiated', year: '2026', role: 'Brand concept, art direction, AI-assisted design and 3D',
+    client: 'Concept brand · self-initiated', year: '2026', role: 'Brand concept, art direction, AI-assisted design and 3D', tools: 'Illustrator, Photoshop, Blender',
     cover: 'media/cover-goat.jpg', preview: 'media/btg-loop.mp4',
     summary: 'A concept brand for a coffee bar, built around one idea: a goat discovered coffee, so the goat takes the blame. The name, logo, patterns, menu and packaging all come from that one line. Everything here is a concept; the store, menu and prices are illustrative.',
     blocks: [
@@ -162,12 +162,15 @@ window.PROJECTS = [
       B('17', 'Shopfront'),
       B('19', 'Inside the store'),
       D(['16', 'Billboard'], ['18', 'Menu board design']),
+      { t: 'text', h: 'How it was made', p: 'Illustrator for the logo, patterns, packaging and brand pages. Blender for the 3D scenes, dressed with that Illustrator artwork. Photoshop for the final contrast, colour and detail. These are the real working files.' },
+      B('21', 'Illustrator: brand pages, open file'),
+      D(['22', 'Illustrator: packaging'], ['23', 'Photoshop: shopfront']),
       B('20', 'Guilty. Closing page')
     ]
   },
   {
     id: 'under-pressure', n: 10, title: 'Under Pressure', italic: 'Under Armour concept', cat: 'Branding',
-    client: 'Unofficial concept · self-initiated', year: '2026', role: 'Concept, art direction, motion, AI-assisted design and 3D',
+    client: 'Unofficial concept · self-initiated', year: '2026', role: 'Concept, art direction, motion, AI-assisted design and 3D', tools: 'Illustrator, Photoshop, After Effects, Blender',
     cover: 'media/cover-ua.jpg', preview: 'media/ua-loop.mp4',
     summary: 'A concept campaign for Under Armour built on one idea: a grid of dots that grows wherever the body pushes. This is an unofficial, self-initiated project. It was not made for or approved by Under Armour, and the Under Armour name and logo belong to Under Armour, Inc.',
     blocks: [
@@ -189,6 +192,9 @@ window.PROJECTS = [
       U('13', 'New York corner screen'),
       UD(['12', 'Street billboard'], ['14', 'Store display']),
       U('15', 'Four moves from the film'),
+      { t: 'text', h: 'How it was made', p: 'Illustrator for the posters, stories, box artwork and pages. Blender for the 3D scenes. Photoshop to finish every picture and build the New York composite. After Effects for the film. These are the real working files.' },
+      U('19', 'After Effects: the opening film, open file'),
+      UD(['17', 'Illustrator: posters and stories'], ['18', 'Photoshop: New York composite']),
       U('16', 'Push back. Closing page'),
       { t: 'text', h: 'Credit', p: 'New York street photo: <a href="https://commons.wikimedia.org/wiki/File:GIANTS_CHAMPIONS_!_(6898311066).jpg" target="_blank" rel="noopener">Giants Champions!</a> by Eric Salard, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, edited. The edited New York picture is shared under the same licence.' }
     ]

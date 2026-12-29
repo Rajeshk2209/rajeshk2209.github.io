@@ -94,7 +94,7 @@ function openCase(id) {
   const p = P.find(x => x.id === id); if (!p) return;
   body.innerHTML = `<p class="lab mono">Case study ${String(p.n).padStart(2, '0')} · ${p.client} · ${p.year}</p>
     <h3 class="x">${p.title}<span class="it">${p.italic}</span></h3><p class="body">${p.summary}</p>
-    <div class="meta"><div><span class="mono">Client</span><b>${p.client}</b></div><div><span class="mono">Role</span><b>${p.role}</b></div><div><span class="mono">Year</span><b>${p.year}</b></div><div><span class="mono">Type</span><b>${p.cat}</b></div></div>
+    <div class="meta"><div><span class="mono">Client</span><b>${p.client}</b></div><div><span class="mono">Role</span><b>${p.role}</b></div>${p.tools ? `<div><span class="mono">Tools</span><b>${p.tools}</b></div>` : ''}<div><span class="mono">Year</span><b>${p.year}</b></div><div><span class="mono">Type</span><b>${p.cat}</b></div></div>
     ${p.blocks.length ? p.blocks.map(block).join('') : '<div class="pending mono">Videos and slides coming soon</div>'}`;
   dlg.showModal(); dlg.scrollTop = 0; history.replaceState(null, '', '#' + id);
 }
