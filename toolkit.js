@@ -1,4 +1,4 @@
-// Toolkit: tool icons wired into a live flow map (Claude hub -> assets -> Premiere/After Effects -> outputs)
+// Toolkit: tool icons wired into a live flow map (Claude hub -> assets -> edit, design + 3D -> outputs)
 (() => {
   const root = document.getElementById('flow'); if (!root) return;
   const NS = 'http://www.w3.org/2000/svg';
@@ -8,6 +8,8 @@
     claude: `<svg viewBox="0 0 56 56"><rect x="1.5" y="1.5" width="53" height="53" rx="13" fill="#0B1220" stroke="#D97757" stroke-width="2"/><g stroke="#D97757" stroke-width="3.4" stroke-linecap="round">${Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6, r1 = 5, r2 = i % 2 ? 14 : 18; return `<line x1="${28 + r1 * Math.cos(a)}" y1="${28 + r1 * Math.sin(a)}" x2="${28 + r2 * Math.cos(a)}" y2="${28 + r2 * Math.sin(a)}"/>`; }).join('')}</g></svg>`,
     pr: tile('#9999FF', 'Pr'), ae: tile('#D291FF', 'Ae'), ps: tile('#31A8FF', 'Ps'), ai: tile('#FF9A00', 'Ai'), lr: tile('#74B7FF', 'Lr'),
     figma: `<svg viewBox="0 0 56 56"><rect x="1.5" y="1.5" width="53" height="53" rx="13" fill="#0B1220" stroke="#A9C1D3" stroke-width="2"/><path d="M20 12h8v10h-8a5 5 0 0 1 0-10z" fill="#F24E1E"/><path d="M28 12h8a5 5 0 0 1 0 10h-8z" fill="#FF7262"/><path d="M20 22h8v10h-8a5 5 0 0 1 0-10z" fill="#A259FF"/><circle cx="36" cy="27" r="5" fill="#1ABCFE"/><path d="M20 32h8v5a5 5 0 1 1-8-5z" fill="#0ACF83"/></svg>`,
+    brief: `<svg viewBox="0 0 56 56"><rect x="1.5" y="1.5" width="53" height="53" rx="13" fill="#0B1220" stroke="#3DFF8A" stroke-width="2"/><g fill="none" stroke="#3DFF8A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14h22v28H17z M22 22h12 M22 28h12 M22 34h6"/></g></svg>`,
+    blender: `<svg viewBox="0 0 56 56"><rect x="1.5" y="1.5" width="53" height="53" rx="13" fill="#0B1220" stroke="#F5792A" stroke-width="2"/><g stroke="#F5792A" stroke-width="4.4" stroke-linecap="round" fill="none"><path d="M27 13 L41 24"/><path d="M16 22.5 H35"/><path d="M12 37.5 L28 25"/></g><ellipse cx="34" cy="32.5" rx="12.4" ry="11" fill="#F5792A"/><circle cx="34" cy="31.8" r="7.2" fill="#fff"/><circle cx="34" cy="31.8" r="4.3" fill="#265787"/></svg>`,
     mj: `<svg viewBox="0 0 56 56"><rect x="1.5" y="1.5" width="53" height="53" rx="13" fill="#0B1220" stroke="#E6ECEF" stroke-width="2"/><path d="M27 12 L27 36 L14 36 Z" fill="#E6ECEF"/><path d="M30 17 L30 36 L41 36 Z" fill="#E6ECEF" opacity=".7"/><path d="M12 40 Q28 46 44 40" stroke="#E6ECEF" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`,
     kling: `<svg viewBox="0 0 56 56"><rect x="1.5" y="1.5" width="53" height="53" rx="13" fill="#0B1220" stroke="#3DFF8A" stroke-width="2"/><path d="M21 15v26M21 29l13-14M24 26l11 15" stroke="#3DFF8A" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M10 22h6M8 28h7M10 34h6" stroke="#3DFF8A" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>`,
     adobeai: `<svg viewBox="0 0 56 56"><defs><linearGradient id="spk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9C1D3"/><stop offset="1" stop-color="#3DFF8A"/></linearGradient></defs><rect x="1.5" y="1.5" width="53" height="53" rx="13" fill="#0B1220" stroke="url(#spk)" stroke-width="2"/><path d="M28 11 Q30 26 45 28 Q30 30 28 45 Q26 30 11 28 Q26 26 28 11Z" fill="url(#spk)"/><path d="M40 12 Q40.6 15.4 44 16 Q40.6 16.6 40 20 Q39.4 16.6 36 16 Q39.4 15.4 40 12Z" fill="#E6ECEF"/></svg>`,
@@ -15,74 +17,93 @@
     reels: `<svg viewBox="0 0 40 40"><rect x="12" y="4" width="16" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M18 16l6 4-6 4z" fill="currentColor"/></svg>`,
     yt: `<svg viewBox="0 0 40 40"><rect x="3" y="9" width="34" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M17 15l8 5-8 5z" fill="currentColor"/></svg>`,
     ads: `<svg viewBox="0 0 40 40"><path d="M6 16v8h6l12 8V8L12 16z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M29 14q4 6 0 12" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`,
+    creatives: `<svg viewBox="0 0 40 40"><path d="M8 32l3-10L26 7l7 7-15 15z M22 11l7 7 M8 32l6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>`,
+    films: `<svg viewBox="0 0 40 40"><path d="M5 10h30v20H5z M17 15.5l7 4.5-7 4.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 10v20 M30 10v20" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 3"/></svg>`,
+    teasers: `<svg viewBox="0 0 40 40"><path d="M12 4h16v32H12z M20 13l6 3.5v7L20 27l-6-3.5v-7z M14 16.5l6 3.5 6-3.5 M20 20v7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+    product: `<svg viewBox="0 0 40 40"><path d="M20 4l14 7v18l-14 7-14-7V11z M6 11l14 7 14-7 M20 18v18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>`,
     screens: `<svg viewBox="0 0 40 40"><rect x="4" y="7" width="32" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 33h12M20 27v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`
   };
 
+  // [name, role, story, where Claude helps (optional)]
   const TOOLS = {
-    claude: ['Claude', 'The brain', 'Reads transcripts, logs timestamps and story beats, plans the cut, writes the prompts, and drives Premiere Pro and After Effects directly through a live connection.'],
-    mj: ['Midjourney', 'AI stills', 'Metaphor shots and key visuals for ads, from prompts written with Claude.'],
-    kling: ['Kling', 'AI video', 'Generated video shots that fill B-roll gaps and bring the AI-ad metaphors to life.'],
-    adobeai: ['Adobe AI', 'Prompting', 'Prompt-driven AI inside Premiere Pro and After Effects: generative extend, fills and motion assists, right in the timeline.'],
+    brief: ['Brief', 'Idea + direction', 'Every job starts here: the idea, screenplay, storyboard and look, before any tool opens.'],
+    claude: ['Claude', 'Helps when needed', 'A helping hand, not the editor: timestamps, prompt drafts, rough-cut lists and repetitive setup. The creative calls, the edit and the finish are done by hand.'],
+    mj: ['Midjourney', 'AI stills', 'Metaphor shots and key visuals for ads.', 'prompt drafts'],
+    kling: ['Kling', 'AI video', 'Generated video shots that fill B-roll gaps and bring the AI-ad metaphors to life.', 'prompt drafts'],
+    adobeai: ['Adobe AI', 'Prompting', 'Generative extend, fills and motion assists, right in the timeline.'],
     artlist: ['Artlist', 'Sound + stock', 'Licensed music, SFX and stock footage for every edit.'],
     ps: ['Photoshop', 'Statics', 'Thumbnails, ad statics, carousels and frame clean-up.'],
-    ai: ['Illustrator', 'Vectors', 'Icons, vector assets and brand elements that get animated in After Effects.'],
-    lr: ['Lightroom', 'Photo grade', 'Grading event photos and stills before they go into the edit.'],
-    figma: ['Figma', 'Layouts', 'Carousel layouts, UI screens for product promos, and storyboards.'],
-    pr: ['Premiere Pro', 'The edit', "Rough cuts land straight in the timeline from Claude's cut list. Then it's finished by hand: pacing, grade, captions, audio clean-up and exports."],
-    ae: ['After Effects', 'Motion', 'Kinetic type, lower thirds, branded templates and UI loops, built from prompts and refined by hand.'],
+    lr: ['Lightroom', 'Photo grade', 'Grading event photos and stills before they go into a creative.'],
+    pr: ['Premiere Pro', 'The edit', 'Edited by hand: story, pacing, grade, captions, sound and exports.', 'rough-cut lists and captions'],
+    ae: ['After Effects', 'Motion', 'Kinetic type, lower thirds, branded templates and UI loops, designed and animated by hand.', 'repetitive setup'],
+    figma: ['Figma', 'Layouts', 'Brand and campaign creatives, carousels and layouts, exported straight to the finished piece.'],
+    ai: ['Illustrator', 'Vectors', 'Brand identities, logos, posters and packaging artwork, exported straight to the finished piece.'],
+    blender: ['Blender', '3D + CGI', '3D videos only: scenes lit, animated, shot and rendered as finished CGI films.', 'scene setup'],
     reels: ['Reels + Shorts', '9:16', 'Vertical cuts with captions, hooks and outros.'],
     yt: ['YouTube', '16:9 long form', 'Episodes, precaps and long-form business shows.'],
     ads: ['Ads + campaigns', 'Brand', 'Campaign films, AI ads and brand spots.'],
-    screens: ['Event screens', 'Loops', 'Stall TV loops and stage screens for live events.']
+    screens: ['Event screens', 'Loops', 'Stall TV loops and stage screens for live events.'],
+    films: ['3D videos', 'CGI films', 'Full CGI films, built and rendered in Blender.'],
+    teasers: ['3D teasers', '9:16 CGI', 'Short vertical CGI teasers for social.'],
+    creatives: ['Brand + creatives', 'Direct from design', 'Brand identities, logos, menus and campaign creatives, straight from Figma and Illustrator.'],
+    product: ['Posters + packaging', 'Print + mockups', 'Posters, packaging artwork and product creatives, straight from Figma and Illustrator.']
   };
-  const COLS = [
-    ['01 · Brief + prompt', ['claude']],
-    ['02 · Generate + design', ['mj', 'kling', 'adobeai', 'artlist', 'ps', 'ai', 'lr', 'figma']],
-    ['03 · Edit + animate', ['pr', 'ae']],
-    ['04 · Ship', ['reels', 'yt', 'ads', 'screens']]
+  // Three separate routes, each from the brief to its own output. Claude sits beside them as a helper.
+  const HEADS = ['01 · Brief + idea', '02 · Generate + design', '03 · Edit + animate', '04 · Ship'];
+  const GROUPS = [
+    ['c', '', ['brief']],
+    ['g1', '02 · |AI visuals + sound', ['mj', 'kling', 'adobeai', 'artlist']],
+    ['v', '03 · |Videos', ['pr', 'ae']],
+    ['ov', '04 · |Video output', ['reels', 'yt', 'ads', 'screens']],
+    ['h', '', ['claude']],
+    ['b', '03 · |3D', ['blender']],
+    ['o3', '04 · |3D output', ['films', 'teasers']],
+    ['g2', '02 · |Photo + stills', ['ps', 'lr']],
+    ['d', '03 · |Creatives', ['figma', 'ai']],
+    ['od', '04 · |Design output', ['creatives', 'product']]
   ];
-  // [from, to, kind]  kinds: bridge (Claude <-> Adobe, live), prompt, asset, link, out
+  const ROUTE = { g1: 'video', v: 'video', ov: 'video', b: '3d', o3: '3d', g2: 'design', d: 'design', od: 'design' };
+  // [from, to, kind]  kinds: main (my workflow), help (Claude assists)
   const WIRES = [
-    ['claude', 'pr', 'bridge'], ['claude', 'ae', 'bridge'],
-    ['claude', 'mj', 'prompt'], ['claude', 'kling', 'prompt'], ['claude', 'adobeai', 'prompt'],
-    ['mj', 'pr', 'asset'], ['kling', 'pr', 'asset'], ['artlist', 'pr', 'asset'], ['lr', 'pr', 'asset'],
-    ['adobeai', 'pr', 'asset'], ['adobeai', 'ae', 'asset'], ['ps', 'ae', 'asset'], ['ai', 'ae', 'asset'], ['figma', 'ae', 'asset'],
-    ['pr', 'ae', 'link'],
-    ['pr', 'reels', 'out'], ['pr', 'yt', 'out'], ['pr', 'ads', 'out'], ['ae', 'ads', 'out'], ['ae', 'screens', 'out']
+    ['c', 'g1', 'main'], ['g1', 'v', 'main'], ['v', 'ov', 'main'],
+    ['c', 'b', 'main'], ['b', 'o3', 'main'],
+    ['c', 'g2', 'main'], ['g2', 'd', 'main'], ['d', 'od', 'main'],
+    ['h', 'g1', 'help'], ['h', 'v', 'help'], ['h', 'b', 'help']
   ];
 
   // build DOM
   const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'wires'); svg.setAttribute('aria-hidden', 'true');
   root.appendChild(svg);
-  const nodes = {};
-  COLS.forEach(([label, ids], ci) => {
-    const col = document.createElement('div'); col.className = `kcol c${ci}`;
-    col.innerHTML = `<p class="ct mono">${label}</p>`;
+  HEADS.forEach((t, i) => { const h = document.createElement('p'); h.className = `ct mono h${i}`; h.textContent = t; root.appendChild(h); });
+  const nodes = {}, groups = {}, groupOf = {};
+  GROUPS.forEach(([gid, label, ids]) => {
+    const g = document.createElement('div'); g.className = `kgrp k-${gid}${label ? '' : ' solo'}`; groups[gid] = g;
+    if (label) { const [num, txt] = label.split('|'); g.innerHTML = `<p class="gl mono"><span>${num}</span>${txt}</p>`; }
     const wrap = document.createElement('div'); wrap.className = 'knodes';
     ids.forEach(id => {
-      const [name, role] = TOOLS[id], out = ci === 3;
+      const [name, role] = TOOLS[id], out = gid[0] === 'o';
       const n = document.createElement('button');
-      n.type = 'button'; n.className = `knode${out ? ' out' : ''}${id === 'claude' ? ' hub' : ''}${id === 'pr' || id === 'ae' ? ' big' : ''}`;
+      n.type = 'button'; n.className = `knode${out ? ' out' : ''}${id === 'brief' ? ' hub' : ''}${id === 'claude' ? ' helper' : ''}${['v', 'd', 'b'].includes(gid) ? ' big' : ''}`;
       n.dataset.id = id; n.setAttribute('data-cursor', '');
       n.innerHTML = `<span class="ic">${ICON[id]}</span><span class="nm"><b>${name}</b><i class="mono">${role}</i></span>`;
-      wrap.appendChild(n); nodes[id] = n;
+      wrap.appendChild(n); nodes[id] = n; groupOf[id] = gid;
     });
-    col.appendChild(wrap); root.appendChild(col);
+    g.appendChild(wrap); root.appendChild(g);
   });
   const read = document.createElement('div'); read.className = 'kread mono'; read.setAttribute('aria-live', 'polite');
   root.parentNode.insertBefore(read, root.nextSibling);
-  const idle = '<span class="dot"></span>Hover or tap a tool to see how it plugs into the pipeline.';
+  const idle = '<span class="dot"></span>Hover or tap a tool to see how it plugs into the pipeline. <span class="key"><i></i>Solid green: my workflow</span><span class="key help"><i></i>Dashed: Claude helps, when needed</span>';
   read.innerHTML = idle;
 
   const paths = WIRES.map(([a, b, k], i) => {
     const g = document.createElementNS(NS, 'g'); g.setAttribute('class', `w ${k}`); g.dataset.a = a; g.dataset.b = b;
     const p = document.createElementNS(NS, 'path'); p.id = `kw${i}`; p.setAttribute('class', 'line');
     g.appendChild(p);
-    const pulses = k === 'bridge' ? [[0, false], [0.5, true]] : k === 'asset' || k === 'prompt' ? [[i * 0.13 % 1, false]] : [[0, false]];
+    const pulses = [[i * 0.17 % 1, false]];
     pulses.forEach(([off, rev]) => {
-      const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', k === 'bridge' ? 5 : 3.2); c.setAttribute('class', 'pulse');
+      const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', k === 'main' ? 4 : 2.6); c.setAttribute('class', 'pulse');
       const m = document.createElementNS(NS, 'animateMotion');
-      const dur = k === 'bridge' ? 3.2 : k === 'out' ? 2.2 : 2.8;
+      const dur = k === 'main' ? 2.6 : 3.6;
       m.setAttribute('dur', dur + 's'); m.setAttribute('repeatCount', 'indefinite'); m.setAttribute('begin', (-off * dur) + 's');
       if (rev) { m.setAttribute('keyPoints', '1;0'); m.setAttribute('keyTimes', '0;1'); m.setAttribute('calcMode', 'linear'); }
       const mp = document.createElementNS(NS, 'mpath'); mp.setAttribute('href', `#kw${i}`);
@@ -92,41 +113,65 @@
     return { g, p, a, b, k };
   });
 
-  // geometry
-  const box = el => { const r = el.querySelector('.ic').getBoundingClientRect(), f = root.getBoundingClientRect(); return { l: r.left - f.left, t: r.top - f.top, w: r.width, h: r.height, cx: r.left - f.left + r.width / 2, cy: r.top - f.top + r.height / 2 }; };
+  // geometry: straight runs with rounded corners
+  const box = el => { const q = el.classList.contains('solo') ? el.querySelector('.knode') : el, r = q.getBoundingClientRect(), f = root.getBoundingClientRect(); const l = r.left - f.left, t = r.top - f.top; return { l, t, r: l + r.width, b: t + r.height, cx: l + r.width / 2, cy: t + r.height / 2 }; };
+  const line = (pts, rad = 18) => pts.map(([x, y], i) => {
+    if (!i) return `M${x} ${y}`;
+    if (i === pts.length - 1) return `L${x} ${y}`;
+    const [ax, ay] = pts[i - 1], [bx, by] = pts[i + 1], da = Math.hypot(x - ax, y - ay), db = Math.hypot(bx - x, by - y), r = Math.min(rad, da / 2, db / 2);
+    if (r < .5) return `L${x} ${y}`;
+    return `L${x - (x - ax) / da * r} ${y - (y - ay) / da * r} Q${x} ${y} ${x + (bx - x) / db * r} ${y + (by - y) / db * r}`;
+  }).join(' ');
   function layout() {
-    const f = root.getBoundingClientRect(), vert = matchMedia('(max-width: 980px)').matches;
+    const f = root.getBoundingClientRect(), vert = matchMedia('(max-width: 1180px)').matches;
     svg.setAttribute('viewBox', `0 0 ${f.width} ${f.height}`); svg.setAttribute('width', f.width); svg.setAttribute('height', f.height);
-    paths.forEach(({ p, a, b, k }) => {
-      const A = box(nodes[a]), B = box(nodes[b]); let d;
-      if (k === 'link') { // Premiere <-> After Effects dynamic link
-        d = vert ? `M${A.l + A.w} ${A.cy} C${A.l + A.w + 40} ${A.cy},${B.l + B.w + 40} ${B.cy},${B.l + B.w} ${B.cy}`
-                 : `M${A.cx} ${A.t + A.h} L${B.cx} ${B.t}`;
-      } else if (k === 'bridge') { // big arcs over / under the asset column
-        if (vert) { const x = 8; d = `M${A.l} ${A.cy} C${x} ${A.cy},${x} ${B.cy},${B.l} ${B.cy}`; }
-        else { const up = b === 'pr', y = up ? 14 : f.height - 14; d = up ? `M${A.cx} ${A.t} C${A.cx} ${y},${B.cx} ${y},${B.cx} ${B.t}` : `M${A.cx} ${A.t + A.h} C${A.cx} ${y},${B.cx} ${y},${B.cx} ${B.t + B.h}`; }
-      } else if (vert) {
-        const y1 = A.t + A.h, y2 = B.t, dy = Math.max(30, (y2 - y1) / 2);
-        d = `M${A.cx} ${y1} C${A.cx} ${y1 + dy},${B.cx} ${y2 - dy},${B.cx} ${y2}`;
-      } else {
-        const x1 = A.l + A.w, x2 = B.l, dx = Math.max(30, (x2 - x1) / 2);
-        d = `M${x1} ${A.cy} C${x1 + dx} ${A.cy},${x2 - dx} ${B.cy},${x2} ${B.cy}`;
-      }
+    const G = {}; Object.entries(groups).forEach(([k, el]) => { G[k] = box(el); });
+    const side = (A, B, y1 = A.cy) => { const x = (A.r + B.l) / 2; return line([[A.r, y1], [x, y1], [x, B.cy], [B.l, B.cy]]); };
+    const R = f.width - 8;
+    const D = vert ? {
+      'c>g1': [[G.c.cx, G.c.b], [G.c.cx, G.g1.t]],
+      'c>b': [[G.c.l, G.c.cy], [8, G.c.cy], [8, G.b.cy], [G.b.l, G.b.cy]],
+      'c>g2': [[G.c.l, G.c.cy], [8, G.c.cy], [8, G.g2.cy], [G.g2.l, G.g2.cy]],
+      'h>b': [[G.h.cx, G.h.b], [G.h.cx, G.b.t]],
+      'h>v': [[G.h.r, G.h.cy], [R, G.h.cy], [R, G.v.cy], [G.v.r, G.v.cy]],
+      'h>g1': [[G.h.r, G.h.cy], [R, G.h.cy], [R, G.g1.cy], [G.g1.r, G.g1.cy]]
+    } : {
+      'h>g1': [[G.h.cx, G.h.t], [G.h.cx, G.g1.b]],
+      'h>b': [[G.h.r, G.h.cy], [G.b.l, G.h.cy]],
+      'h>v': [[G.h.r, G.h.cy], [(G.h.r + G.b.l) / 2, G.h.cy], [(G.h.r + G.b.l) / 2, (G.v.b + G.b.t) / 2], [G.v.cx, (G.v.b + G.b.t) / 2], [G.v.cx, G.v.b]],
+      'c>b': [[G.c.r, G.b.cy], [G.b.l, G.b.cy]]
+    };
+    paths.forEach(({ p, a, b }) => {
+      const A = G[a], B = G[b], key = `${a}>${b}`; let d;
+      if (D[key]) d = line(D[key], 14);
+      else if (vert) d = line([[B.cx, A.b], [B.cx, B.t]]);
+      else if (key === 'c>g1') d = side(A, B, A.cy - 30);
+      else if (key === 'c>g2') d = side(A, B, A.cy + 30);
+      else d = side(A, B);
       p.setAttribute('d', d);
     });
   }
 
-  // focus a tool: light its wires, dim the rest, show its story
+  // focus a tool: light its own route from brief to output; Claude stays in the background
   let pinned = null;
   function focus(id) {
     root.classList.toggle('focus', !!id);
-    Object.entries(nodes).forEach(([k, n]) => n.classList.toggle('on', k === id));
-    const linked = new Set([id]);
-    paths.forEach(w => { const hot = id && (w.a === id || w.b === id); w.g.classList.toggle('hot', !!hot); if (hot) { linked.add(w.a); linked.add(w.b); } });
-    Object.entries(nodes).forEach(([k, n]) => n.classList.toggle('near', !!id && linked.has(k) && k !== id));
+    root.classList.toggle('helpfocus', id === 'claude');
+    const gid = id && groupOf[id], rt = gid && ROUTE[gid];
+    const lit = g => gid === 'c' ? g !== 'h' : gid === 'h' ? ['h', 'g1', 'v', 'b'].includes(g) : g === 'c' || ROUTE[g] === rt;
+    paths.forEach(w => {
+      const hot = id && (gid === 'h' ? w.k === 'help' : w.k === 'main' && lit(w.a) && lit(w.b));
+      w.g.classList.toggle('hot', !!hot);
+      w.g.classList.toggle('soft', !!id && !hot && w.k === 'help' && w.b === gid);
+    });
+    const helped = id && WIRES.some(([x, y, k]) => k === 'help' && y === gid);
+    Object.entries(nodes).forEach(([k, n]) => {
+      n.classList.toggle('on', k === id); n.classList.toggle('near', !!id && k !== id && lit(groupOf[k]));
+      n.classList.toggle('soft', k === 'claude' && !!helped);
+    });
     if (!id) { read.innerHTML = idle; return; }
-    const [name, role, txt] = TOOLS[id];
-    read.innerHTML = `<span class="dot"></span><b>${name}</b><em>${role}</em>${txt}`;
+    const [name, role, txt, help] = TOOLS[id];
+    read.innerHTML = `<span class="dot"></span><b>${name}</b><em>${role}</em>${txt}${help ? `<span class="key help"><i></i>Claude helps with ${help}, when needed</span>` : ''}`;
   }
   Object.entries(nodes).forEach(([id, n]) => {
     n.addEventListener('pointerenter', () => { if (!pinned) focus(id); });
