@@ -206,8 +206,7 @@ window.PROJECTS = [
     summary: 'A 27-second CGI race film made with Claude and Blender: two race cars chase the last light of the day, and the fireworks start as night falls. The track, lighting, camera moves and fireworks were built in 3D. Not affiliated with Anthropic, Porsche or BMW.',
     blocks: [
       V('last-light', 'Last Light · CGI race film · 0:27', '9:16'),
-      { t: 'text', h: 'The film', p: 'Eighteen shots, from the cars waiting at sunset to a night finish under fireworks, with close-ups, trackside cameras, motion blur and two short slow-motion moments.' },
-      { t: 'text', h: 'Car model credits', p: '"FREE 1975 Porsche 911 (930) Turbo" by Lionsharp Studios and "BMW M4csl" by Mpgs.studio3DModels, both from Sketchfab under CC BY 4.0, changed for this film.' }
+      { t: 'text', h: 'The film', p: 'Eighteen shots, from the cars waiting at sunset to a night finish under fireworks, with close-ups, trackside cameras, motion blur and two short slow-motion moments.' }
     ]
   }
 ];
