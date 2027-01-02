@@ -198,5 +198,16 @@ window.PROJECTS = [
       U('16', 'Push back. Closing page'),
       { t: 'text', h: 'Credit', p: 'New York street photo: <a href="https://commons.wikimedia.org/wiki/File:GIANTS_CHAMPIONS_!_(6898311066).jpg" target="_blank" rel="noopener">Giants Champions!</a> by Eric Salard, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, edited. The edited New York picture is shared under the same licence.' }
     ]
+  },
+  {
+    id: 'last-light', n: 11, title: 'Last Light', italic: 'made with Claude and Blender', cat: 'Claude and Blender',
+    client: 'Personal project', year: '2027', role: 'Idea, direction and final edit', tools: 'Claude, Blender',
+    cover: 'media/cover-claude-blender.jpg', wide: 'media/cover-claude-blender-wide.jpg',
+    summary: 'A 27-second CGI race film made with Claude and Blender: two race cars chase the last light of the day, and the fireworks start as night falls. The track, lighting, camera moves and fireworks were built in 3D. Not affiliated with Anthropic, Porsche or BMW.',
+    blocks: [
+      V('last-light', 'Last Light · CGI race film · 0:27', '9:16'),
+      { t: 'text', h: 'The film', p: 'Eighteen shots, from the cars waiting at sunset to a night finish under fireworks, with close-ups, trackside cameras, motion blur and two short slow-motion moments.' },
+      { t: 'text', h: 'Car model credits', p: '"FREE 1975 Porsche 911 (930) Turbo" by Lionsharp Studios and "BMW M4csl" by Mpgs.studio3DModels, both from Sketchfab under CC BY 4.0, changed for this film.' }
+    ]
   }
 ];
