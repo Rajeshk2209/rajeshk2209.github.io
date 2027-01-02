@@ -68,7 +68,7 @@
     ['c', 'g1', 'main'], ['g1', 'v', 'main'], ['v', 'ov', 'main'],
     ['c', 'b', 'main'], ['b', 'o3', 'main'], ['b', 'v', 'main'],
     ['c', 'g2', 'main'], ['g2', 'd', 'main'], ['d', 'od', 'main'],
-    ['h', 'g1', 'help'], ['h', 'v', 'help'], ['h', 'b', 'help']
+    ['c', 'h', 'help'], ['h', 'g1', 'help'], ['h', 'v', 'help'], ['h', 'b', 'help']
   ];
 
   // build DOM
@@ -128,18 +128,21 @@
     const G = {}; Object.entries(groups).forEach(([k, el]) => { G[k] = box(el); });
     const side = (A, B, y1 = A.cy) => { const x = (A.r + B.l) / 2; return line([[A.r, y1], [x, y1], [x, B.cy], [B.l, B.cy]]); };
     const R = f.width - 8;
-    const rail = Math.min(G.g1.t, G.v.t, G.h.t) - 20, gx = (G.g1.r + G.v.l) / 2;
+    const rail = Math.min(G.g1.t, G.v.t, G.h.t) - 20, gx = (G.g1.r + G.v.l) / 2, bx = (Math.max(G.c.r, G.h.r) + G.g1.l) / 2;
     const left = k => [[G.c.l, G.c.cy], [8, G.c.cy], [8, G[k].cy], [G[k].l, G[k].cy]];
     const right = (k, dy) => [[G.h.r, G.h.cy], [R, G.h.cy], [R, G[k].cy + dy], [G[k].r, G[k].cy + dy]];
     const D = vert ? {
       'c>g1': left('g1'), 'c>b': left('b'), 'c>g2': left('g2'),
+      'c>h': [[G.c.cx, G.c.b], [G.c.cx, G.h.t]],
       'h>g1': [[G.h.cx, G.h.b], [G.h.cx, G.g1.t]], 'h>v': right('v', -14), 'h>b': right('b', 14),
       'b>v': [[G.b.r, G.b.cy - 14], [R - 11, G.b.cy - 14], [R - 11, G.v.cy + 14], [G.v.r, G.v.cy + 14]]
     } : {
+      'c>h': [[G.c.cx, G.c.t], [G.c.cx, G.h.b]],
       'h>g1': [[G.h.r, G.h.cy - 16], [G.g1.l, G.h.cy - 16]],
       'h>v': [[G.h.cx, G.h.t], [G.h.cx, rail], [G.v.cx, rail], [G.v.cx, G.v.t]],
       'h>b': [[G.h.cx, G.h.t], [G.h.cx, rail], [gx, rail], [gx, G.b.cy - 30], [G.b.l, G.b.cy - 30]],
-      'c>g1': [[G.c.r, G.c.cy - 22], [(G.h.r + G.g1.l) / 2, G.c.cy - 22], [(G.h.r + G.g1.l) / 2, G.g1.cy + 26], [G.g1.l, G.g1.cy + 26]],
+      'c>g1': [[G.c.r, G.c.cy - 22], [bx, G.c.cy - 22], [bx, G.g1.cy + 26], [G.g1.l, G.g1.cy + 26]],
+      'c>g2': [[G.c.r, G.c.cy + 22], [bx, G.c.cy + 22], [bx, G.g2.cy], [G.g2.l, G.g2.cy]],
       'c>b': [[G.c.r, G.b.cy], [G.b.l, G.b.cy]],
       'b>v': [[G.v.cx, G.b.t], [G.v.cx, G.v.b]]
     };
@@ -147,7 +150,6 @@
       const A = G[a], B = G[b], key = `${a}>${b}`; let d;
       if (D[key]) d = line(D[key], 14);
       else if (vert) d = line([[B.cx, A.b], [B.cx, B.t]]);
-      else if (key === 'c>g2') d = side(A, B, A.cy + 22);
       else d = side(A, B);
       p.setAttribute('d', d);
     });
@@ -159,13 +161,13 @@
     root.classList.toggle('focus', !!id);
     root.classList.toggle('helpfocus', id === 'claude');
     const gid = id && groupOf[id], rt = gid && ROUTE[gid];
-    const lit = g => gid === 'c' ? g !== 'h' : gid === 'h' ? ['h', 'g1', 'v', 'b'].includes(g) : gid === 'b' && (g === 'v' || g === 'ov') ? true : g === 'c' || ROUTE[g] === rt;
+    const lit = g => gid === 'c' ? true : gid === 'h' ? ['c', 'h', 'g1', 'v', 'b'].includes(g) : gid === 'b' && (g === 'v' || g === 'ov') ? true : g === 'c' || ROUTE[g] === rt;
     paths.forEach(w => {
-      const hot = id && (gid === 'h' ? w.k === 'help' : w.k === 'main' && lit(w.a) && lit(w.b));
+      const hot = id && (gid === 'h' ? w.k === 'help' : gid === 'c' && w.b === 'h' ? true : w.k === 'main' && lit(w.a) && lit(w.b));
       w.g.classList.toggle('hot', !!hot);
       w.g.classList.toggle('soft', !!id && !hot && w.k === 'help' && w.b === gid);
     });
-    const helped = id && WIRES.some(([x, y, k]) => k === 'help' && y === gid);
+    const helped = id && gid !== 'h' && WIRES.some(([x, y, k]) => k === 'help' && y === gid);
     Object.entries(nodes).forEach(([k, n]) => {
       n.classList.toggle('on', k === id); n.classList.toggle('near', !!id && k !== id && lit(groupOf[k]));
       n.classList.toggle('soft', k === 'claude' && !!helped);
