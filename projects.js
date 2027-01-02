@@ -198,17 +198,5 @@ window.PROJECTS = [
       U('16', 'Push back. Closing page'),
       { t: 'text', h: 'Credit', p: 'New York street photo: <a href="https://commons.wikimedia.org/wiki/File:GIANTS_CHAMPIONS_!_(6898311066).jpg" target="_blank" rel="noopener">Giants Champions!</a> by Eric Salard, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, edited. The edited New York picture is shared under the same licence.' }
     ]
-  },
-  {
-    id: 'claude-ai-video-trend', n: 11, title: 'Claude AI Video Trend', italic: 'made with Claude and Blender', cat: 'Claude AI Video Trend',
-    client: 'Personal project', year: '2026', role: 'Idea, story and art direction', tools: 'Claude, Blender',
-    cover: 'media/cover-claude-edit.jpg', wide: 'media/cover-claude-wide.jpg',
-    summary: 'My take on the Claude AI video trend: two films made with Claude and Blender. One is a neon-lit movie teaser with a giant recovery-truck robot, the other a step-by-step engine oil change. The 3D scenes, sound effects and music were made from scratch for these films. Not affiliated with Anthropic.',
-    blocks: [
-      V('claude-signfall', 'Signfall · robot movie teaser · 0:48'),
-      { t: 'text', h: 'Signfall', p: 'On a rainy neon street the shop signs start to fall. An old recovery truck shakes, opens up and stands as a giant robot, and one woman with a lantern faces it.' },
-      V('claude-oil-change', 'DIY engine oil and filter change · 2:14'),
-      { t: 'text', h: 'DIY oil change', p: 'A bike owner changes the engine oil and filter in his garage, in 12 steps, with see-through views of the oil inside the engine.' }
-    ]
   }
 ];
