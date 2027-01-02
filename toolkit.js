@@ -38,7 +38,7 @@
     ae: ['After Effects', 'Motion', 'Kinetic type, lower thirds, branded templates and UI loops, designed and animated by hand.', 'repetitive setup'],
     figma: ['Figma', 'Layouts', 'Brand and campaign creatives, carousels and layouts, exported straight to the finished piece.'],
     ai: ['Illustrator', 'Vectors', 'Brand identities, logos, posters and packaging artwork, exported straight to the finished piece.'],
-    blender: ['Blender', '3D + CGI', '3D videos only: scenes lit, animated, shot and rendered as finished CGI films.', 'scene setup'],
+    blender: ['Blender', '3D + CGI', '3D videos: scenes lit, animated, shot and rendered. They go out directly, or through Premiere Pro and After Effects for the final edit.', 'scene setup'],
     reels: ['Reels + Shorts', '9:16', 'Vertical cuts with captions, hooks and outros.'],
     yt: ['YouTube', '16:9 long form', 'Episodes, precaps and long-form business shows.'],
     ads: ['Ads + campaigns', 'Brand', 'Campaign films, AI ads and brand spots.'],
@@ -52,10 +52,10 @@
   const HEADS = ['01 · Brief + idea', '02 · Generate + design', '03 · Edit + animate', '04 · Ship'];
   const GROUPS = [
     ['c', '', ['brief']],
+    ['h', '', ['claude']],
     ['g1', '02 · |AI visuals + sound', ['mj', 'kling', 'adobeai', 'artlist']],
     ['v', '03 · |Videos', ['pr', 'ae']],
     ['ov', '04 · |Video output', ['reels', 'yt', 'ads', 'screens']],
-    ['h', '', ['claude']],
     ['b', '03 · |3D', ['blender']],
     ['o3', '04 · |3D output', ['films', 'teasers']],
     ['g2', '02 · |Photo + stills', ['ps', 'lr']],
@@ -66,7 +66,7 @@
   // [from, to, kind]  kinds: main (my workflow), help (Claude assists)
   const WIRES = [
     ['c', 'g1', 'main'], ['g1', 'v', 'main'], ['v', 'ov', 'main'],
-    ['c', 'b', 'main'], ['b', 'o3', 'main'],
+    ['c', 'b', 'main'], ['b', 'o3', 'main'], ['b', 'v', 'main'],
     ['c', 'g2', 'main'], ['g2', 'd', 'main'], ['d', 'od', 'main'],
     ['h', 'g1', 'help'], ['h', 'v', 'help'], ['h', 'b', 'help']
   ];
@@ -128,25 +128,26 @@
     const G = {}; Object.entries(groups).forEach(([k, el]) => { G[k] = box(el); });
     const side = (A, B, y1 = A.cy) => { const x = (A.r + B.l) / 2; return line([[A.r, y1], [x, y1], [x, B.cy], [B.l, B.cy]]); };
     const R = f.width - 8;
+    const rail = Math.min(G.g1.t, G.v.t, G.h.t) - 20, gx = (G.g1.r + G.v.l) / 2;
+    const left = k => [[G.c.l, G.c.cy], [8, G.c.cy], [8, G[k].cy], [G[k].l, G[k].cy]];
+    const right = (k, dy) => [[G.h.r, G.h.cy], [R, G.h.cy], [R, G[k].cy + dy], [G[k].r, G[k].cy + dy]];
     const D = vert ? {
-      'c>g1': [[G.c.cx, G.c.b], [G.c.cx, G.g1.t]],
-      'c>b': [[G.c.l, G.c.cy], [8, G.c.cy], [8, G.b.cy], [G.b.l, G.b.cy]],
-      'c>g2': [[G.c.l, G.c.cy], [8, G.c.cy], [8, G.g2.cy], [G.g2.l, G.g2.cy]],
-      'h>b': [[G.h.cx, G.h.b], [G.h.cx, G.b.t]],
-      'h>v': [[G.h.r, G.h.cy], [R, G.h.cy], [R, G.v.cy], [G.v.r, G.v.cy]],
-      'h>g1': [[G.h.r, G.h.cy], [R, G.h.cy], [R, G.g1.cy], [G.g1.r, G.g1.cy]]
+      'c>g1': left('g1'), 'c>b': left('b'), 'c>g2': left('g2'),
+      'h>g1': [[G.h.cx, G.h.b], [G.h.cx, G.g1.t]], 'h>v': right('v', -14), 'h>b': right('b', 14),
+      'b>v': [[G.b.r, G.b.cy - 14], [R - 11, G.b.cy - 14], [R - 11, G.v.cy + 14], [G.v.r, G.v.cy + 14]]
     } : {
-      'h>g1': [[G.h.cx, G.h.t], [G.h.cx, G.g1.b]],
-      'h>b': [[G.h.r, G.h.cy], [G.b.l, G.h.cy]],
-      'h>v': [[G.h.r, G.h.cy], [(G.h.r + G.b.l) / 2, G.h.cy], [(G.h.r + G.b.l) / 2, (G.v.b + G.b.t) / 2], [G.v.cx, (G.v.b + G.b.t) / 2], [G.v.cx, G.v.b]],
-      'c>b': [[G.c.r, G.b.cy], [G.b.l, G.b.cy]]
+      'h>g1': [[G.h.r, G.h.cy - 16], [G.g1.l, G.h.cy - 16]],
+      'h>v': [[G.h.cx, G.h.t], [G.h.cx, rail], [G.v.cx, rail], [G.v.cx, G.v.t]],
+      'h>b': [[G.h.cx, G.h.t], [G.h.cx, rail], [gx, rail], [gx, G.b.cy - 30], [G.b.l, G.b.cy - 30]],
+      'c>g1': [[G.c.r, G.c.cy - 22], [(G.h.r + G.g1.l) / 2, G.c.cy - 22], [(G.h.r + G.g1.l) / 2, G.g1.cy + 26], [G.g1.l, G.g1.cy + 26]],
+      'c>b': [[G.c.r, G.b.cy], [G.b.l, G.b.cy]],
+      'b>v': [[G.v.cx, G.b.t], [G.v.cx, G.v.b]]
     };
     paths.forEach(({ p, a, b }) => {
       const A = G[a], B = G[b], key = `${a}>${b}`; let d;
       if (D[key]) d = line(D[key], 14);
       else if (vert) d = line([[B.cx, A.b], [B.cx, B.t]]);
-      else if (key === 'c>g1') d = side(A, B, A.cy - 30);
-      else if (key === 'c>g2') d = side(A, B, A.cy + 30);
+      else if (key === 'c>g2') d = side(A, B, A.cy + 22);
       else d = side(A, B);
       p.setAttribute('d', d);
     });
@@ -158,7 +159,7 @@
     root.classList.toggle('focus', !!id);
     root.classList.toggle('helpfocus', id === 'claude');
     const gid = id && groupOf[id], rt = gid && ROUTE[gid];
-    const lit = g => gid === 'c' ? g !== 'h' : gid === 'h' ? ['h', 'g1', 'v', 'b'].includes(g) : g === 'c' || ROUTE[g] === rt;
+    const lit = g => gid === 'c' ? g !== 'h' : gid === 'h' ? ['h', 'g1', 'v', 'b'].includes(g) : gid === 'b' && (g === 'v' || g === 'ov') ? true : g === 'c' || ROUTE[g] === rt;
     paths.forEach(w => {
       const hot = id && (gid === 'h' ? w.k === 'help' : w.k === 'main' && lit(w.a) && lit(w.b));
       w.g.classList.toggle('hot', !!hot);
